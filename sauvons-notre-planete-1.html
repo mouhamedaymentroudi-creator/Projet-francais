@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sauvons Notre Planète</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-deep: #0a3d2e;
+      --green-mid: #1a6b47;
+      --green-bright: #2ecc71;
+      --green-light: #a8e6b5;
+      --earth: #c2845a;
+      --sky: #4fc3f7;
+      --gold: #f4c430;
+      --cream: #faf5ec;
+      --dark: #0d1f17;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    body { cursor: none; }
+    .cursor {
+      width: 14px; height: 14px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, background 0.3s;
+      mix-blend-mode: difference;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(10, 61, 46, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46, 204, 113, 0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 900;
+      color: var(--green-bright);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--green-bright);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--green-bright); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--green-bright); color: var(--dark);
+      padding: 0.55rem 1.4rem; border-radius: 2px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold); transform: translateY(-2px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 80%, #0a3d2e 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 20%, #1a6b47 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 50%, #0d1f17 60%, #0a3d2e 100%);
+    }
+    /* Floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.25; animation: float 8s ease-in-out infinite;
+    }
+    .orb1 { width: 500px; height: 500px; background: var(--green-mid); top: -100px; right: -100px; animation-delay: 0s; }
+    .orb2 { width: 350px; height: 350px; background: var(--sky); bottom: 50px; left: -80px; animation-delay: 3s; }
+    .orb3 { width: 250px; height: 250px; background: var(--gold); top: 40%; left: 30%; animation-delay: 5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* Grid texture */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(46,204,113,0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(46,204,113,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 2rem;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--green-bright); margin-bottom: 1.5rem;
+      border: 1px solid rgba(46,204,113,0.4); padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900; line-height: 0.95;
+      color: var(--cream);
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .hero-title .accent { color: var(--green-bright); font-style: italic; }
+    .hero-title .accent2 { color: var(--gold); }
+    .hero-sub {
+      margin-top: 1.8rem; font-size: 1.1rem; font-weight: 300;
+      line-height: 1.7; color: rgba(250,245,236,0.75);
+      max-width: 580px; margin-left: auto; margin-right: auto;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+    .hero-actions {
+      margin-top: 2.8rem; display: flex; gap: 1.2rem;
+      justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .btn-primary {
+      background: var(--green-bright); color: var(--dark);
+      padding: 1rem 2.4rem; border-radius: 2px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s; border: none; cursor: none;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(46,204,113,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      padding: 1rem 2.4rem; border-radius: 2px;
+      border: 1px solid rgba(250,245,236,0.35);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s; cursor: none;
+    }
+    .btn-outline:hover { border-color: var(--green-bright); color: var(--green-bright); transform: translateY(-3px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(250,245,236,0.4); animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll .line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--green-bright)); }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--green-deep);
+      border-top: 1px solid rgba(46,204,113,0.2);
+      border-bottom: 1px solid rgba(46,204,113,0.2);
+      padding: 3rem 4rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; color: var(--green-bright);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(250,245,236,0.55);
+      margin-top: 0.5rem;
+    }
+
+    /* ── SECTIONS GENERAL ── */
+    section { padding: 8rem 4rem; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--green-bright); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900; line-height: 1.1; color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { color: var(--green-bright); font-style: italic; }
+    .section-desc {
+      font-size: 1rem; line-height: 1.8; color: rgba(250,245,236,0.65);
+      max-width: 560px;
+    }
+
+    /* ── CRISES ── */
+    .crises { background: var(--dark); }
+    .crises-inner { max-width: 1200px; margin: 0 auto; }
+    .crises-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+    .crises-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .crisis-card {
+      border: 1px solid rgba(46,204,113,0.12);
+      border-radius: 4px; overflow: hidden;
+      background: rgba(10,61,46,0.2);
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+      position: relative;
+    }
+    .crisis-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .crisis-card:hover { transform: translateY(-8px); border-color: rgba(46,204,113,0.35); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .crisis-card:hover::before { opacity: 1; }
+    .crisis-icon {
+      font-size: 3rem; padding: 2rem 2rem 1rem;
+      display: block;
+    }
+    .crisis-body { padding: 0 2rem 2rem; }
+    .crisis-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.7rem; color: var(--cream); }
+    .crisis-text { font-size: 0.88rem; line-height: 1.75; color: rgba(250,245,236,0.6); }
+    .crisis-fact {
+      margin-top: 1.2rem; padding: 0.9rem 1rem;
+      background: rgba(46,204,113,0.08);
+      border-left: 2px solid var(--green-bright);
+      border-radius: 0 2px 2px 0;
+      font-size: 0.8rem; color: var(--green-light);
+    }
+
+    /* ── SOLUTIONS ── */
+    .solutions { background: linear-gradient(135deg, #0a1f14 0%, #0d3322 50%, #0a1f14 100%); }
+    .solutions-inner { max-width: 1200px; margin: 0 auto; }
+    .solutions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem; align-items: start; }
+    .solution-list { display: flex; flex-direction: column; gap: 2rem; }
+    .solution-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.8rem; border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(46,204,113,0.1);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .solution-item:hover { background: rgba(46,204,113,0.06); border-color: rgba(46,204,113,0.25); }
+    .solution-num {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900;
+      color: rgba(46,204,113,0.25); flex-shrink: 0; line-height: 1;
+    }
+    .solution-title { font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.4rem; color: var(--cream); }
+    .solution-text { font-size: 0.84rem; line-height: 1.7; color: rgba(250,245,236,0.55); }
+
+    /* Globe visual */
+    .globe-visual {
+      position: sticky; top: 120px;
+      display: flex; flex-direction: column; align-items: center; gap: 2rem;
+    }
+    .globe {
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2ecc71, #1a6b47 40%, #0a3d2e 70%, #020d08);
+      box-shadow: inset -30px -20px 60px rgba(0,0,0,0.6),
+                  0 0 80px rgba(46,204,113,0.15),
+                  0 0 200px rgba(46,204,113,0.05);
+      animation: rotateGlobe 20s linear infinite;
+      position: relative; overflow: hidden;
+    }
+    .globe::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(ellipse at 65% 30%, rgba(255,255,255,0.15) 0%, transparent 50%);
+    }
+    @keyframes rotateGlobe {
+      from { box-shadow: inset -30px -20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(46,204,113,0.15), -20px 0 200px rgba(79,195,247,0.1); }
+      50% { box-shadow: inset -30px -20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(46,204,113,0.2), 20px 0 200px rgba(79,195,247,0.15); }
+      to { box-shadow: inset -30px -20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(46,204,113,0.15), -20px 0 200px rgba(79,195,247,0.1); }
+    }
+    .globe-caption { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,245,236,0.35); text-align: center; }
+
+    /* ── EXAMPLES REAL ── */
+    .examples { background: var(--dark); }
+    .examples-inner { max-width: 1200px; margin: 0 auto; }
+    .examples-tabs { display: flex; gap: 0; margin-top: 3rem; margin-bottom: 3rem; border-bottom: 1px solid rgba(46,204,113,0.15); }
+    .tab {
+      padding: 0.9rem 2rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(250,245,236,0.4); cursor: none;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: all 0.3s; background: none; border-left: none; border-right: none; border-top: none;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+    .tab.active { color: var(--green-bright); border-bottom-color: var(--green-bright); }
+    .tab:hover:not(.active) { color: rgba(250,245,236,0.7); }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; animation: fadeUp 0.5s ease; }
+    .example-card {
+      border-radius: 6px; overflow: hidden;
+      background: rgba(10,61,46,0.2);
+      border: 1px solid rgba(46,204,113,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .example-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+    .example-img {
+      height: 160px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .example-img-bg { position: absolute; inset: 0; }
+    .example-emoji { position: relative; z-index: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4)); }
+    .example-body { padding: 1.4rem; }
+    .example-tag {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--green-bright); margin-bottom: 0.5rem;
+    }
+    .example-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--cream); }
+    .example-text { font-size: 0.82rem; line-height: 1.7; color: rgba(250,245,236,0.55); }
+    .example-badge {
+      display: inline-block; margin-top: 1rem;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.35rem 0.8rem; border-radius: 2px;
+      background: rgba(46,204,113,0.12); color: var(--green-bright);
+      border: 1px solid rgba(46,204,113,0.25);
+    }
+
+    /* ── PROGRESS ── */
+    .progress-sec { background: linear-gradient(to bottom, #0a1f14, #0d2d1e); }
+    .progress-inner { max-width: 900px; margin: 0 auto; }
+    .progress-header { text-align: center; margin-bottom: 4rem; }
+    .progress-header .section-desc { margin: 0 auto; text-align: center; }
+    .progress-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .progress-item {}
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7rem; }
+    .progress-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; color: var(--cream); }
+    .progress-pct { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--green-bright); }
+    .progress-track {
+      height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+      transform-origin: left;
+      animation: fillBar 1.8s cubic-bezier(0.4,0,0.2,1) 0.5s both;
+    }
+    @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .progress-fill.yellow { background: linear-gradient(90deg, #c9a800, var(--gold)); }
+    .progress-fill.blue { background: linear-gradient(90deg, #1a7ab5, var(--sky)); }
+    .progress-fill.red { background: linear-gradient(90deg, #b52020, #e74c3c); }
+    .progress-sub { font-size: 0.78rem; color: rgba(250,245,236,0.4); margin-top: 0.45rem; }
+
+    /* ── CALL TO ACTION ── */
+    .cta-sec {
+      background: var(--green-deep);
+      text-align: center; padding: 8rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-sec::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(46,204,113,0.15) 0%, transparent 70%);
+    }
+    .cta-sec .section-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+    .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .cta-sub { font-size: 1.05rem; color: rgba(250,245,236,0.65); margin: 1.5rem 0 3rem; line-height: 1.8; }
+    .cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    .actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 5rem auto 0; }
+    .action-card {
+      background: rgba(0,0,0,0.25); border-radius: 4px;
+      padding: 2rem; border: 1px solid rgba(46,204,113,0.15);
+      text-align: center; transition: border-color 0.3s, background 0.3s;
+    }
+    .action-card:hover { border-color: rgba(46,204,113,0.4); background: rgba(46,204,113,0.08); }
+    .action-icon { font-size: 2.2rem; display: block; margin-bottom: 1rem; }
+    .action-title { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; color: var(--cream); margin-bottom: 0.5rem; }
+    .action-desc { font-size: 0.78rem; color: rgba(250,245,236,0.5); line-height: 1.65; }
+
+    /* ── QUOTE ── */
+    .quote-sec {
+      background: var(--dark); text-align: center;
+      padding: 6rem 4rem;
+    }
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-style: italic; font-weight: 400;
+      color: var(--cream); max-width: 800px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.5;
+    }
+    blockquote .quote-mark { color: var(--green-bright); font-size: 4rem; line-height: 0.5; vertical-align: -0.4em; }
+    cite { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250,245,236,0.4); font-style: normal; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050e08;
+      padding: 4rem;
+      border-top: 1px solid rgba(46,204,113,0.1);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 3rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 1rem; }
+    .footer-desc { font-size: 0.83rem; color: rgba(250,245,236,0.4); max-width: 280px; line-height: 1.7; }
+    .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a { font-size: 0.83rem; color: rgba(250,245,236,0.45); text-decoration: none; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: rgba(250,245,236,0.25);
+    }
+    .footer-bottom .green { color: var(--green-bright); }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 2rem; }
+      .stats-band { grid-template-columns: repeat(2, 1fr); padding: 2rem; }
+      .crises-grid { grid-template-columns: 1fr; }
+      .solutions-grid { grid-template-columns: 1fr; }
+      .globe-visual { display: none; }
+      .tab-content.active { grid-template-columns: 1fr; }
+      .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">🌿 Sauvons<span> La Terre</span></div>
+    <ul class="nav-links">
+      <li><a href="#crises">Crises</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#exemples">Exemples</a></li>
+      <li><a href="#agir">Agir</a></li>
+    </ul>
+    <a href="#agir" class="nav-cta">Je m'engage →</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">🌍 Urgence climatique mondiale</span>
+      <h1 class="hero-title">
+        Sauvons<br>
+        <span class="accent">Notre</span><br>
+        <span class="accent2">Planète</span>
+      </h1>
+      <p class="hero-sub">
+        La Terre est notre maison commune. Chaque degré compte, chaque action compte.
+        Ensemble, bâtissons un avenir durable pour les générations à venir.
+      </p>
+      <div class="hero-actions">
+        <a href="#crises" class="btn-primary">Comprendre les crises →</a>
+        <a href="#solutions" class="btn-outline">Voir les solutions</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Défiler</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- Stats Band -->
+  <div class="stats-band reveal">
+    <div class="stat-item">
+      <div class="stat-num">+1.2°C</div>
+      <div class="stat-label">Hausse de température globale depuis 1880</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8M</div>
+      <div class="stat-label">Tonnes de plastique dans les océans chaque année</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">150</div>
+      <div class="stat-label">Espèces disparaissent par jour</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2050</div>
+      <div class="stat-label">Deadline pour atteindre la neutralité carbone</div>
+    </div>
+  </div>
+
+  <!-- Crises Section -->
+  <section class="crises" id="crises">
+    <div class="crises-inner">
+      <div class="crises-header">
+        <div>
+          <p class="section-tag">Les défis</p>
+          <h2 class="section-title">Les <em>crises</em> qui<br>menacent notre planète</h2>
+        </div>
+        <p class="section-desc">Comprendre les menaces est la première étape vers l'action. Voici les défis environnementaux les plus urgents de notre époque.</p>
+      </div>
+      <div class="crises-grid reveal">
+
+        <div class="crisis-card">
+          <span class="crisis-icon">🌡️</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Réchauffement Climatique</h3>
+            <p class="crisis-text">L'augmentation des gaz à effet de serre piège la chaleur dans l'atmosphère, entraînant des événements météorologiques extrêmes, la fonte des glaces et la montée des eaux.</p>
+            <div class="crisis-fact">📊 Les 10 années les plus chaudes jamais enregistrées ont toutes eu lieu après 2010.</div>
+          </div>
+        </div>
+
+        <div class="crisis-card">
+          <span class="crisis-icon">🌊</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Pollution des Océans</h3>
+            <p class="crisis-text">Les plastiques, les déchets industriels et les engrais contaminent nos mers, créant des zones mortes et menaçant la biodiversité marine.</p>
+            <div class="crisis-fact">🐢 D'ici 2050, les océans pourraient contenir plus de plastique que de poissons en poids.</div>
+          </div>
+        </div>
+
+        <div class="crisis-card">
+          <span class="crisis-icon">🌳</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Déforestation Massive</h3>
+            <p class="crisis-text">Chaque minute, l'équivalent de 27 terrains de football de forêt disparaît. Les forêts tropicales abritent 50% des espèces terrestres.</p>
+            <div class="crisis-fact">🌎 La forêt amazonienne a perdu 20% de sa superficie en 50 ans.</div>
+          </div>
+        </div>
+
+        <div class="crisis-card">
+          <span class="crisis-icon">🦋</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Extinction de la Biodiversité</h3>
+            <p class="crisis-text">Nous vivons la 6e extinction de masse. La disparition des pollinisateurs menace directement notre alimentation mondiale.</p>
+            <div class="crisis-fact">⚠️ 1 million d'espèces animales et végétales sont menacées d'extinction.</div>
+          </div>
+        </div>
+
+        <div class="crisis-card">
+          <span class="crisis-icon">💧</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Crise de l'Eau Douce</h3>
+            <p class="crisis-text">Seul 3% de l'eau sur Terre est douce, et seulement 0,3% est accessible. La pollution et le gaspillage aggravent une pénurie déjà critique.</p>
+            <div class="crisis-fact">💦 2 milliards de personnes n'ont pas accès à l'eau potable aujourd'hui.</div>
+          </div>
+        </div>
+
+        <div class="crisis-card">
+          <span class="crisis-icon">🏭</span>
+          <div class="crisis-body">
+            <h3 class="crisis-title">Pollution de l'Air</h3>
+            <p class="crisis-text">La pollution atmosphérique tue 7 millions de personnes par an, soit plus que le SIDA, la tuberculose et le paludisme réunis.</p>
+            <div class="crisis-fact">😷 91% de la population mondiale respire un air ne répondant pas aux normes de l'OMS.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section class="solutions" id="solutions">
+    <div class="solutions-inner">
+      <p class="section-tag">Les réponses</p>
+      <h2 class="section-title">Des <em>solutions</em> concrètes<br>existent aujourd'hui</h2>
+      <div class="solutions-grid">
+        <div class="solution-list reveal">
+          <div class="solution-item">
+            <div class="solution-num">01</div>
+            <div>
+              <div class="solution-title">Énergies Renouvelables</div>
+              <div class="solution-text">Le solaire et l'éolien sont désormais les sources d'électricité les moins chères de l'histoire. La transition énergétique est économiquement viable et techniquement possible dès maintenant.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-num">02</div>
+            <div>
+              <div class="solution-title">Agriculture Régénératrice</div>
+              <div class="solution-text">Des méthodes agricoles qui restaurent les sols plutôt que de les appauvrir. Cette approche capture le carbone tout en produisant des aliments plus nutritifs.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-num">03</div>
+            <div>
+              <div class="solution-title">Économie Circulaire</div>
+              <div class="solution-text">Concevoir les produits pour être réparés, réutilisés et recyclés. Éliminer le concept de "déchet" en transformant chaque fin de vie en nouvelle matière première.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-num">04</div>
+            <div>
+              <div class="solution-title">Reforestation et Restauration</div>
+              <div class="solution-text">Planter un trillion d'arbres pourrait capturer 2/3 des émissions de CO₂ humaines. Des initiatives comme Trillion Trees travaillent à cet objectif ambitieux.</div>
+            </div>
+          </div>
+          <div class="solution-item">
+            <div class="solution-num">05</div>
+            <div>
+              <div class="solution-title">Mobilité Durable</div>
+              <div class="solution-text">Les transports en commun, le vélo, les véhicules électriques et le télétravail peuvent réduire de 75% les émissions liées aux transports personnels.</div>
+            </div>
+          </div>
+        </div>
+        <div class="globe-visual reveal">
+          <div class="globe"></div>
+          <p class="globe-caption">Notre planète bleue — à protéger ensemble</p>
+          <div style="text-align:center; margin-top: 2rem;">
+            <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); margin-bottom:1rem;">L'horloge climatique</div>
+            <div style="font-size:0.82rem; color:rgba(250,245,236,0.5); line-height:1.7; max-width:280px;">
+              Nous avons environ <strong style="color:var(--green-bright)">7 ans</strong> pour réduire les émissions de moitié si nous voulons limiter le réchauffement à 1.5°C.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples Section -->
+  <section class="examples" id="exemples">
+    <div class="examples-inner">
+      <p class="section-tag">Inspirer l'action</p>
+      <h2 class="section-title">Exemples <em>réels</em> de<br>réussites écologiques</h2>
+      <div class="examples-tabs">
+        <button class="tab active" onclick="showTab('pays')">Par Pays</button>
+        <button class="tab" onclick="showTab('villes')">Villes Vertes</button>
+        <button class="tab" onclick="showTab('innovations')">Innovations</button>
+      </div>
+
+      <div id="tab-pays" class="tab-content active reveal">
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#1a5276,#2874a6)"></div>
+            <span class="example-emoji">🇮🇸</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Islande</div>
+            <h3 class="example-title">100% Énergie Renouvelable</h3>
+            <p class="example-text">L'Islande produit presque toute son électricité grâce à la géothermie et à l'hydroélectricité. Un modèle pour le monde entier.</p>
+            <span class="example-badge">✅ Objectif atteint</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#0e6655,#1abc9c)"></div>
+            <span class="example-emoji">🇨🇷</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Costa Rica</div>
+            <h3 class="example-title">Forêt Doublée en 30 ans</h3>
+            <p class="example-text">Grâce à des politiques de protection, le Costa Rica a inversé la déforestation — passant de 21% à 54% de couverture forestière.</p>
+            <span class="example-badge">🌿 Exemple mondial</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e)"></div>
+            <span class="example-emoji">🇩🇰</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Danemark</div>
+            <h3 class="example-title">Leader de l'Éolien Offshore</h3>
+            <p class="example-text">Le Danemark produit plus de 50% de son électricité via l'éolien et vise 100% d'énergie renouvelable d'ici 2030.</p>
+            <span class="example-badge">💨 En avance sur l'objectif</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-villes" class="tab-content reveal">
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#7d3c98,#a569bd)"></div>
+            <span class="example-emoji">🏙️</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Copenhague</div>
+            <h3 class="example-title">Capitale Verte de l'Europe</h3>
+            <p class="example-text">62% des habitants vont travailler à vélo. La ville vise la neutralité carbone complète d'ici 2025.</p>
+            <span class="example-badge">🚲 1,4M km/jour à vélo</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#145a32,#27ae60)"></div>
+            <span class="example-emoji">🌿</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Singapour</div>
+            <h3 class="example-title">Ville dans un Jardin</h3>
+            <p class="example-text">Singapour intègre la verdure dans chaque bâtiment — toitures végétalisées, murs verts, corridors biologiques urbains.</p>
+            <span class="example-badge">🌱 30% de verdure en ville</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#d35400,#e67e22)"></div>
+            <span class="example-emoji">☀️</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Masdar City</div>
+            <h3 class="example-title">La Ville Zéro Carbone</h3>
+            <p class="example-text">Cette ville expérimentale d'Abu Dhabi fonctionne entièrement à l'énergie solaire avec zéro déchets et zéro voitures.</p>
+            <span class="example-badge">⚡ 100% solaire</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-innovations" class="tab-content reveal">
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#0d47a1,#1976d2)"></div>
+            <span class="example-emoji">🌊</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">The Ocean Cleanup</div>
+            <h3 class="example-title">Nettoyer le Grand Vortex</h3>
+            <p class="example-text">Boyan Slat a développé des systèmes passifs qui collectent les plastiques dans les océans. Déjà plus de 10 millions de kg récupérés.</p>
+            <span class="example-badge">♻️ 10M+ kg collectés</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#1b5e20,#388e3c)"></div>
+            <span class="example-emoji">🌱</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Viande Cultivée</div>
+            <h3 class="example-title">Protéines sans Élevage</h3>
+            <p class="example-text">La viande produite en laboratoire réduit de 96% les besoins en eau et de 99% les terres agricoles comparé à l'élevage traditionnel.</p>
+            <span class="example-badge">🔬 Commercialisé à Singapour</span>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-img">
+            <div class="example-img-bg" style="background:linear-gradient(135deg,#4a148c,#7b1fa2)"></div>
+            <span class="example-emoji">⚡</span>
+          </div>
+          <div class="example-body">
+            <div class="example-tag">Fusion Nucléaire</div>
+            <h3 class="example-title">Énergie Propre Illimitée</h3>
+            <p class="example-text">En décembre 2022, NIF a obtenu un gain énergétique positif par fusion nucléaire — une première historique ouvrant la voie à une énergie propre infinie.</p>
+            <span class="example-badge">⚛️ Percée historique 2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress Section -->
+  <section class="progress-sec">
+    <div class="progress-inner">
+      <div class="progress-header reveal">
+        <p class="section-tag" style="text-align:center">Où en sommes-nous ?</p>
+        <h2 class="section-title" style="text-align:center">Bilan des <em>engagements</em><br>mondiaux</h2>
+        <p class="section-desc">Le monde progresse, mais pas assez vite. Voici un état des lieux des objectifs climatiques mondiaux.</p>
+      </div>
+      <div class="progress-list reveal">
+        <div class="progress-item">
+          <div class="progress-top"><span class="progress-label">Capacité solaire mondiale installée</span><span class="progress-pct">78%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:78%"></div></div>
+          <div class="progress-sub">de l'objectif 2030 déjà atteint — 3 ans d'avance</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-top"><span class="progress-label">Réduction des émissions CO₂ (Accord de Paris)</span><span class="progress-pct">23%</span></div>
+          <div class="progress-track"><div class="progress-fill yellow" style="width:23%"></div></div>
+          <div class="progress-sub">23% des réductions nécessaires d'ici 2030 réalisées — insuffisant</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-top"><span class="progress-label">Véhicules électriques dans le parc mondial</span><span class="progress-pct">3%</span></div>
+          <div class="progress-track"><div class="progress-fill blue" style="width:3%"></div></div>
+          <div class="progress-sub">En forte croissance mais encore marginal — 40% visé d'ici 2030</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-top"><span class="progress-label">Forêts protégées (Objectif 30x30)</span><span class="progress-pct">17%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:17%"></div></div>
+          <div class="progress-sub">17% des terres protégées — objectif de 30% d'ici 2030</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-top"><span class="progress-label">Réchauffement actuel (objectif max 1.5°C)</span><span class="progress-pct">80%</span></div>
+          <div class="progress-track"><div class="progress-fill red" style="width:80%"></div></div>
+          <div class="progress-sub">+1.2°C actuellement — 80% du seuil critique déjà atteint ⚠️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-sec reveal">
+    <blockquote>
+      <span class="quote-mark">"</span>
+      Nous sommes la première génération à ressentir les effets du changement climatique, et la dernière à pouvoir faire quelque chose.
+    </blockquote>
+    <cite>— Barack Obama, Conférence Climat de l'ONU</cite>
+  </div>
+
+  <!-- CTA Section -->
+  <section class="cta-sec" id="agir">
+    <div class="cta-inner">
+      <p class="section-tag" style="text-align:center">Chaque geste compte</p>
+      <h2 class="section-title">Il est temps <em>d'agir</em><br>maintenant</h2>
+      <p class="cta-sub">La planète n'a pas besoin de quelques personnes qui agissent parfaitement. Elle a besoin de millions de personnes qui agissent imparfaitement.</p>
+      <div class="cta-actions">
+        <a href="https://www.greenpeace.org/france/" target="_blank" class="btn-primary">Rejoindre Greenpeace →</a>
+        <a href="https://www.wwf.fr/" target="_blank" class="btn-outline">Soutenir le WWF</a>
+      </div>
+    </div>
+    <div class="actions-grid reveal">
+      <div class="action-card">
+        <span class="action-icon">🥗</span>
+        <div class="action-title">Alimentation Durable</div>
+        <div class="action-desc">Réduire sa consommation de viande, privilégier le local et de saison, éviter le gaspillage alimentaire.</div>
+      </div>
+      <div class="action-card">
+        <span class="action-icon">🚲</span>
+        <div class="action-title">Mobilité Verte</div>
+        <div class="action-desc">Marcher, faire du vélo, prendre les transports en commun. Limiter l'avion, privilégier le train.</div>
+      </div>
+      <div class="action-card">
+        <span class="action-icon">💡</span>
+        <div class="action-title">Sobriété Énergétique</div>
+        <div class="action-desc">Éteindre les appareils en veille, isoler son logement, passer aux énergies renouvelables.</div>
+      </div>
+      <div class="action-card">
+        <span class="action-icon">🗳️</span>
+        <div class="action-title">Engagement Citoyen</div>
+        <div class="action-desc">Voter pour des candidats climatiques, signer des pétitions, soutenir des associations, sensibiliser son entourage.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">🌿 Sauvons<span> La Terre</span></span>
+          <p class="footer-desc">Une plateforme dédiée à l'action environnementale. Parce que chaque geste, chaque voix, chaque engagement compte pour notre planète.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Crises</h4>
+          <ul>
+            <li><a href="#crises">Réchauffement Climatique</a></li>
+            <li><a href="#crises">Pollution des Océans</a></li>
+            <li><a href="#crises">Déforestation</a></li>
+            <li><a href="#crises">Extinction des Espèces</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="#solutions">Énergies Renouvelables</a></li>
+            <li><a href="#solutions">Agriculture Régénératrice</a></li>
+            <li><a href="#solutions">Économie Circulaire</a></li>
+            <li><a href="#solutions">Reforestation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>S'engager</h4>
+          <ul>
+            <li><a href="https://www.greenpeace.org/france/" target="_blank">Greenpeace France</a></li>
+            <li><a href="https://www.wwf.fr/" target="_blank">WWF France</a></li>
+            <li><a href="https://350.org/" target="_blank">350.org</a></li>
+            <li><a href="https://www.theoceancleanup.com/" target="_blank">The Ocean Cleanup</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sauvons Notre Planète. Fait avec <span class="green">♥</span> pour la Terre.</span>
+        <span>La Terre n'est pas un héritage de nos parents — <span class="green">c'est un emprunt à nos enfants.</span></span>
+      </div>
+      <div style="text-align:center; margin-top:1.2rem; padding-top:1.2rem; border-top:1px solid rgba(46,204,113,0.08); font-size:0.75rem; letter-spacing:0.12em; color:rgba(250,245,236,0.35);">
+        Travaillé par <span style="color:var(--green-bright); font-weight:600;">Med Aymen Troudi</span>, <span style="color:var(--green-bright); font-weight:600;">Ilyess Dammak</span> &amp; <span style="color:var(--green-bright); font-weight:600;">Adem Chieb</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX - 7 + 'px';
+      cursor.style.top = e.clientY - 7 + 'px';
+    });
+    document.addEventListener('mousedown', () => cursor.style.transform = 'scale(2)');
+    document.addEventListener('mouseup', () => cursor.style.transform = 'scale(1)');
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Tabs
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // Animated counters in stats band
+    function animateNumber(el, target, suffix) {
+      let start = 0;
+      const duration = 2000;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const current = Math.floor(progress * target);
+        el.textContent = (suffix === '+' ? '+' : '') + current + (suffix !== '+' ? suffix : '');
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // Parallax on orbs
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      document.querySelector('.orb1').style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+      document.querySelector('.orb2').style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+      document.querySelector('.orb3').style.transform = `translate(${x * 0.8}px, ${y * 0.6}px)`;
+    });
+  </script>
+</body>
+</html>
